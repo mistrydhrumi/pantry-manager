@@ -133,4 +133,4 @@ src/
 
 ## Live Demo
 
-_(Optional — add your Vercel URL here if deployed)_
+_https://pantry-manager-gray.vercel.app_
