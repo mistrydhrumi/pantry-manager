@@ -45,7 +45,7 @@ export default function Signup() {
                 </div>
 
                 <Card className="border-2 border-border shadow-lg">
-                    <CardContent className="pt-8 pb-8 pl-8 pr-8">
+                    <CardContent className="pt-6 pb-6">
                         <h1 className="font-display text-2xl font-semibold text-center mb-1">Create your account</h1>
                         <p className="text-sm text-muted-foreground text-center mb-6">
                             Start tracking your pantry today
