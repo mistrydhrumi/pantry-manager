@@ -50,27 +50,27 @@
 }
 
 :root {
-  --background: 40 33% 97%;
-  --foreground: 140 15% 15%;
-  --card: 0 0% 100%;
-  --card-foreground: 140 15% 15%;
-  --primary: 140 30% 24%;
-  --primary-foreground: 40 33% 97%;
-  --secondary: 40 40% 92%;
-  --secondary-foreground: 140 15% 15%;
-  --muted: 40 20% 92%;
-  --muted-foreground: 140 8% 45%;
-  --accent: 38 75% 55%;
-  --accent-foreground: 140 15% 15%;
-  --destructive: 4 70% 50%;
-  --destructive-foreground: 40 33% 97%;
-  --border: 140 15% 82%;
-  --input: 40 20% 88%;
-  --ring: 140 30% 24%;
+  --background: hsl(40 33% 97%);
+  --foreground: hsl(140 15% 15%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(140 15% 15%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(140 15% 15%);
+  --primary: hsl(140 30% 24%);
+  --primary-foreground: hsl(40 33% 97%);
+  --secondary: hsl(40 40% 92%);
+  --secondary-foreground: hsl(140 15% 15%);
+  --muted: hsl(40 20% 92%);
+  --muted-foreground: hsl(140 8% 45%);
+  --accent: hsl(38 75% 55%);
+  --accent-foreground: hsl(140 15% 15%);
+  --destructive: hsl(4 70% 50%);
+  --destructive-foreground: hsl(40 33% 97%);
+  --border: hsl(140 15% 82%);
+  --input: hsl(40 20% 88%);
+  --ring: hsl(140 30% 24%);
   --radius: 0.75rem;
 }
-
-
 
 @layer base {
   * {
