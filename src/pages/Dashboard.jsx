@@ -17,14 +17,19 @@ export default function Dashboard() {
     const [category, setCategory] = useState('All')
     const [addOpen, setAddOpen] = useState(false)
     const debouncedSearch = useDebounce(search, 350)
+    const [stockFilter, setStockFilter] = useState('all')
 
     const filteredItems = useMemo(() => {
         return items.filter((item) => {
             const matchesSearch = item.name.toLowerCase().includes(debouncedSearch.toLowerCase())
             const matchesCategory = category === 'All' || item.category === category
-            return matchesSearch && matchesCategory
+            const matchesStock =
+                stockFilter === 'all' ||
+                (stockFilter === 'in' && item.quantity > 0) ||
+                (stockFilter === 'out' && item.quantity === 0)
+            return matchesSearch && matchesCategory && matchesStock
         })
-    }, [items, debouncedSearch, category])
+    }, [items, debouncedSearch, category, stockFilter])
 
     const handleAdd = async (data) => {
         await addItem(data)
@@ -41,7 +46,7 @@ export default function Dashboard() {
                     <p className="text-muted-foreground text-sm mt-1">Track what you have, before you run out.</p>
                 </div>
 
-                <StockSummary items={items} />
+                <StockSummary items={items} stockFilter={stockFilter} setStockFilter={setStockFilter} />
 
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <SearchFilterBar search={search} setSearch={setSearch} category={category} setCategory={setCategory} />
@@ -68,7 +73,11 @@ export default function Dashboard() {
 
                 {!loading && !error && filteredItems.length === 0 && (
                     <div className="text-center py-12 text-muted-foreground">
-                        {items.length === 0 ? 'No items yet. Add your first pantry item!' : 'No items match your search/filter.'}
+                        {items.length === 0
+                            ? 'No items yet. Add your first pantry item!'
+                            : stockFilter === 'out'
+                                ? 'Nothing is out of stock right now — nice.'
+                                : 'No items match your search/filter.'}
                     </div>
                 )}
 
