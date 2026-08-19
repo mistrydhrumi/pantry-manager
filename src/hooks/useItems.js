@@ -58,6 +58,28 @@ export function useItems() {
         setItems((prev) => prev.filter((i) => i.id !== id))
         toast.success('Item deleted')
     }
+    const bulkAddItems = async (itemsArray) => {
+        const payload = itemsArray.map((item) => ({
+            name: item.name,
+            category: item.category,
+            quantity: Number(item.quantity) || 0,
+            expiration_date: item.expiration_date || item.expirationDate || null,
+            user_id: user.id,
+        }))
 
-    return { items, loading, error, addItem, updateItem, deleteItem, refetch: fetchItems }
+        const { data, error } = await supabase
+            .from('items')
+            .insert(payload)
+            .select()
+
+        if (error) {
+            toast.error('Failed to import items')
+            throw error
+        }
+        setItems((prev) => [...data, ...prev])
+        toast.success(`${data.length} item${data.length > 1 ? 's' : ''} imported`)
+        return data
+    }
+
+    return { items, loading, error, addItem, updateItem, deleteItem, bulkAddItems, refetch: fetchItems }
 }

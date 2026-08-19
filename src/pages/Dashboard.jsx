@@ -10,9 +10,10 @@ import StockSummary from '@/components/StockSummary'
 import SearchFilterBar from '@/components/SearchFilterBar'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import ImportDialog from '@/components/ImportDialog'
 
 export default function Dashboard() {
-    const { items, loading, error, addItem, updateItem, deleteItem } = useItems()
+    const { items, loading, error, addItem, updateItem, deleteItem, bulkAddItems } = useItems()
     const [search, setSearch] = useState('')
     const [category, setCategory] = useState('All')
     const [addOpen, setAddOpen] = useState(false)
@@ -50,15 +51,18 @@ export default function Dashboard() {
 
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <SearchFilterBar search={search} setSearch={setSearch} category={category} setCategory={setCategory} />
-                    <Dialog open={addOpen} onOpenChange={setAddOpen}>
-                        <DialogTrigger asChild>
-                            <Button>+ Add Item</Button>
-                        </DialogTrigger>
-                        <DialogContent>
-                            <DialogHeader><DialogTitle>Add New Item</DialogTitle></DialogHeader>
-                            <ItemForm onSubmit={handleAdd} onCancel={() => setAddOpen(false)} />
-                        </DialogContent>
-                    </Dialog>
+                    <div className='flex gap-2'>
+                        <ImportDialog onImport={bulkAddItems} />
+                        <Dialog open={addOpen} onOpenChange={setAddOpen}>
+                            <DialogTrigger asChild>
+                                <Button>+ Add Item</Button>
+                            </DialogTrigger>
+                            <DialogContent>
+                                <DialogHeader><DialogTitle>Add New Item</DialogTitle></DialogHeader>
+                                <ItemForm onSubmit={handleAdd} onCancel={() => setAddOpen(false)} />
+                            </DialogContent>
+                        </Dialog>
+                    </div>
                 </div>
 
                 {loading && (
